@@ -194,7 +194,7 @@ a { text-underline-offset: 3px; }
 .h-facts b { color: var(--text-bright); font-weight: 600; margin-right: 6px; }
 .h-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .h-portrait { position: relative; margin: 0; }
-.h-portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: var(--radius); }
+.h-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: var(--radius); }
 
 /* Robot-arm film */
 .hs { position: relative; width: 100%; overflow: clip; background: #14110e; color: #f4f0e8; }
@@ -308,7 +308,7 @@ a { text-underline-offset: 3px; }
 .px-media.contain img { object-fit: contain; background: #fff; padding: 12px; }
 .px-body { padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .px-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.px-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.12; color: var(--text-bright); }
+.px-card h2 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.12; color: var(--text-bright); }
 .px-card p { color: var(--text); font-size: 0.97rem; line-height: 1.65; }
 .px-impact { font-size: 0.92rem; font-weight: 600; color: var(--text-bright); padding: 0 0 0 14px; border-left: 2px solid var(--accent); background: none; border-radius: 0; }
 .px-list { list-style: none; display: grid; gap: 8px; padding: 0; margin: 0; }
@@ -318,7 +318,7 @@ a { text-underline-offset: 3px; }
 .px-other { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .px-mini { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); padding: 22px; display: flex; flex-direction: column; gap: 10px; transition: transform 0.2s ease, border-color 0.2s; }
 .px-mini:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-.px-mini h4 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--text-bright); }
+.px-mini h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--text-bright); }
 .px-mini p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.55; }
 .hx-tag { font-size: 0.82rem; color: var(--text-dim); padding: 0; background: none; }
 .hx-icon-btn {
@@ -445,3 +445,30 @@ a { text-underline-offset: 3px; }
   .mw-dot, .mw-dash, .cp-board.shake { animation: none; }
   .mw-dash { stroke-dashoffset: 0; }
 }
+
+/* Work rows with no picture show their key number instead */
+.w-stat { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(24px, 4vw, 44px); }
+.w-stat b { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; color: var(--accent); }
+.w-stat span { color: var(--text-dim); font-size: 0.95rem; line-height: 1.55; max-width: 30em; }
+.t-grid.one { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.btn-solid svg, .btn-primary svg { margin-left: 2px; }
+.c-links svg { margin-right: 8px; }
+.px-links { font-size: 0.9rem; color: var(--text-dim); margin: 4px 0 14px; }
+
+/* Phones: keep the home page to the essentials (target: under 6,500 px tall at 390 px) */
+@media (max-width: 640px) {
+  .h-hero { padding-top: 92px; padding-bottom: 48px; gap: 28px; }
+  .h-portrait { max-width: 140px; }
+  .h-sec { padding: 48px 0; }
+  .w-list { margin-top: 28px; }
+  .w-row { padding: 30px 0; gap: 16px; }
+  .w-row .w-pic:not(.w-stat) { display: none; }
+  .w-stat { order: 0; padding: 18px 20px; gap: 8px; aspect-ratio: auto; }
+  .w-stat b { font-size: 2.2rem; }
+  .w-row h3 { font-size: 1.6rem; }
+  .home-try { display: none; }
+  .e-item { padding: 20px 0; }
+  .e-figure { display: none; }
+  .o-grid .cp { display: none; }
+}
+.e-item p a, .h-facts a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

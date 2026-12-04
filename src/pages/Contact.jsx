@@ -1,4 +1,5 @@
 import Reveal from '../components/Reveal';
+import Icon from '../components/Icon';
 
 const Contact = () => {
     return (
@@ -12,9 +13,9 @@ const Contact = () => {
             maxWidth: '600px'
         }}>
             <Reveal>
-                <p className="kicker">05 · Contact</p>
+                <p className="kicker">Contact</p>
 
-                <h2 style={{
+                <h1 style={{
                     fontSize: 'clamp(1.8rem, 5vw, 2.6rem)',
                     fontWeight: '700',
                     letterSpacing: '-0.02em',
@@ -23,7 +24,7 @@ const Contact = () => {
                     lineHeight: 1.2
                 }}>
                     Open to SWE &amp; research internships.<br />Let's talk.
-                </h2>
+                </h1>
 
                 <p style={{ color: 'var(--text-dim)', fontSize: '0.95rem', lineHeight: '1.75', marginBottom: '34px' }}>
                     Looking for software engineering and research internships in AI/ML, computer vision,
@@ -37,15 +38,15 @@ const Contact = () => {
                 <div style={{ display: 'flex', gap: '22px', marginTop: '36px', justifyContent: 'center', fontSize: '1.25rem' }}>
                     <a href="https://github.com/pranayr710" target="_blank" rel="noopener noreferrer"
                         aria-label="GitHub" style={{ color: 'var(--text-dim)' }}>
-                        <i className="ri-github-line"></i>
+                        <Icon name="github" />
                     </a>
                     <a href="https://www.linkedin.com/in/raparla-meghapranay-3820b2321/" target="_blank" rel="noopener noreferrer"
                         aria-label="LinkedIn" style={{ color: 'var(--text-dim)' }}>
-                        <i className="ri-linkedin-box-line"></i>
+                        <Icon name="linkedin" />
                     </a>
                     <a href={`${import.meta.env.BASE_URL}Meghapranay_Raparla_Resume.pdf`} target="_blank" rel="noopener noreferrer"
                         aria-label="Resume PDF" style={{ color: 'var(--text-dim)' }}>
-                        <i className="ri-file-text-line"></i>
+                        <Icon name="file" />
                     </a>
                 </div>
             </Reveal>

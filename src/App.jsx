@@ -2,10 +2,9 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
-import Research from './pages/Research';
 import EngineeringProjects from './pages/EngineeringProjects';
-import TechnicalFocus from './pages/TechnicalFocus';
 import Contact from './pages/Contact';
+import Icon from './components/Icon';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -21,9 +20,7 @@ function AnimatedRoutes() {
     <div className="page-enter" key={location.pathname}>
       <Routes location={location}>
         <Route path="/" element={<Home />} />
-        <Route path="/research" element={<Research />} />
         <Route path="/projects" element={<EngineeringProjects />} />
-        <Route path="/focus" element={<TechnicalFocus />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Home />} />
       </Routes>
@@ -46,10 +43,10 @@ function App() {
         <footer className="site-footer">
           <div className="footer-links">
             <a href="https://github.com/pranayr710" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <i className="ri-github-line"></i>
+              <Icon name="github" />
             </a>
             <a href="mailto:pranayraparla3@gmail.com" aria-label="Email">
-              <i className="ri-mail-line"></i>
+              <Icon name="mail" />
             </a>
           </div>
           <p>© 2026 Megha Pranay Raparla · designed &amp; built by me</p>

@@ -1,12 +1,10 @@
 import { NavLink } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import 'remixicon/fonts/remixicon.css';
+import Icon from './Icon';
 
 const navItems = [
     { to: '/', label: 'Home' },
-    { to: '/research', label: 'Research' },
     { to: '/projects', label: 'Projects' },
-    { to: '/focus', label: 'Focus' },
     { to: '/contact', label: 'Contact' },
 ];
 
@@ -44,7 +42,7 @@ const Navbar = () => {
                 <li>
                     <a href="https://www.linkedin.com/in/raparla-meghapranay-3820b2321/" target="_blank" rel="noopener noreferrer"
                         aria-label="LinkedIn" style={{ color: 'var(--text-dim)', fontSize: '1.15rem', display: 'flex', alignItems: 'center' }}>
-                        <i className="ri-linkedin-box-line"></i>
+                        <Icon name="linkedin" />
                     </a>
                 </li>
                 <li>
@@ -61,7 +59,7 @@ const Navbar = () => {
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isOpen}
             >
-                <i className={isOpen ? 'ri-close-line' : 'ri-menu-3-line'}></i>
+                <Icon name={isOpen ? 'close' : 'menu'} />
             </button>
 
             <div className={`drawer-backdrop ${isOpen ? 'open' : ''}`} onClick={closeMenu}></div>
